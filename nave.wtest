@@ -1,0 +1,98 @@
+import nave.*
+import pasajeros.*
+
+describe "Voy a testear los metodos de nave, de manera individual" {
+test "Quiero testar si neo esta en la nave, debe ser true" {
+    assert.that(nave.estaEnLaNave(neo))
+}
+
+test "subirALaNave(unPasajero), debe dar true. Voy a vaciar la nave, y subir a morfeo, y preguntar si esta el pasajero en la nave" {
+    nave.vaciarNave()
+    nave.subirALaNave(morfeo)
+    assert.that(nave.estaEnLaNave(morfeo))
+}
+
+test "bajarDeLaNave(unPasajero) debe dar false. voy a bajar a  morfeo de la nave." {
+    nave.vaciarNave()
+    nave.subirALaNave(morfeo)
+    nave.subirALaNave(neo)
+    nave.bajarDeLaNave(morfeo)
+    assert.notThat(nave.estaEnLaNave(morfeo))
+}
+test "Quiero saber cuantos pasajeros hay en la nave. Actualmente son 3" {
+assert.equals(3, nave.cuantosPasajerosHay())
+}
+
+test "Quiero saber cuantos pasajeros hay en la nave si elimino 1 pasajero." {
+neo.bajarseDeLaNave()
+assert.equals(2, nave.cuantosPasajerosHay())
+}
+
+test "pasajeroDeMayorVitalidad(), devuelve Neo" {
+    assert.equals(neo, nave.pasajeroDeMayorVitalidad())
+
+}
+test "pasajeroDeMenorVitalidad(), devuelve trinity" {
+    assert.equals(trinity, nave.pasajeroDeMenorVitalidad())
+}
+test "estaEquilibradaEnVitalidad(), debe dar false" {
+    assert.notThat(nave.estaEquilibradaEnVitalidad())
+}
+test "elElegidoEstaEnLaNave(), debe dar false ya que el elegido es Neo, y no está en la nave." {
+    neo.bajarseDeLaNave()
+    assert.notThat(nave.elElegidoEstaEnLaNave())
+}
+
+test "chocar(),Cuando la nave choca, todos sus pasajeros saltan para salvarse y se van de la nave." {
+    nave.vaciarNave()
+    nave.subirALaNave(neo)
+    nave.subirALaNave(trinity)
+    nave.chocarfacil()
+    assert.equals(0, nave.cuantosPasajerosHay())
+
+}
+
+test "removerAlgunos(unaLista), voy a eliminar a neo y trinity, y luego quiero ver cuantos pasajeros quedan en la nave" {
+    nave.vaciarNave()
+    nave.subirALaNave(neo)
+    nave.subirALaNave(trinity)
+    nave.subirALaNave(morfeo)
+    nave.removerAlgunos([neo, trinity])
+    assert.equals(1, nave.cuantosPasajerosHay())
+
+}
+test "acelerar()Cuando la nave acelera, todos sus pasajeros, excepto el elegido, saltan de alegría y permanecen en la nave." {
+    nave.vaciarNave()
+    nave.subirALaNave(neo)
+    nave.subirALaNave(trinity)
+    nave.subirALaNave(morfeo)
+    nave.acelerar()
+    assert.equals(10, neo.vitalidad()) //consulto por la vitalidad porque es la unica que se modifica cuando salta, ya que es el unico elegido.
+}
+
+test "noElegidos() me devuelve a trinity y a morfeo, ya que no son los elegidos." {
+    nave.vaciarNave()
+    nave.subirALaNave(neo)
+    nave.subirALaNave(trinity)
+    nave.subirALaNave(morfeo)
+    assert.equals([trinity,morfeo], nave.noElegidos())
+}
+test "vitalidadesDePasajeros(), me devuelve una lista con los valores de las vitalidades de cada pasajero.neo = 10, trinity = 0 morfeo = 8" {
+    nave.vaciarNave()
+    nave.subirALaNave(neo)
+    nave.subirALaNave(trinity)
+    nave.subirALaNave(morfeo)
+    assert.equals([10, 0, 8], nave.vitalidadesDePasajeros())
+}
+
+test " cualquierPasajero() devuelve cualquier pasajero de la nave" {
+    assert.that(nave.cualquierPasajero() != null)
+}
+test "cantidadeElegidosEnLaNave(),debe dar 1.Luego subo a neo a la nave,luego debe dar 0 ya que el unico elegido(neo) ya no esta en la nave" {
+    neo.subirseALaNave()
+    neo.bajarseDeLaNave()
+    assert.equals(0, nave.cantidadElegidosEnLaNave())
+}
+
+
+}

@@ -4,8 +4,9 @@ object nave{
     //construye el metodo solo de consulta
     const property  pasajeros = [neo, morfeo, trinity]
 
+
     method estaEnLaNave(unPasajero){
-        pasajeros.contains(unPasajero)
+        return pasajeros.contains(unPasajero)
 
     }
 
@@ -16,14 +17,16 @@ object nave{
         
     }
 
-    method bajarDeLaNave(unPasajero){ //revisar
+    method bajarDeLaNave(unPasajero){ 
         if( self.estaEnLaNave(unPasajero)){
             pasajeros.remove(unPasajero)
         }
     
     }
 
-    
+    method vaciarNave(){
+        pasajeros.clear()
+    }
 
     method cuantosPasajerosHay(){
         return pasajeros.size()
@@ -83,7 +86,8 @@ object nave{
     //lst.sortBy uso dos parámetros.
 
     method ordenarDeMenorAMayorVitalidad(){
-        pasajeros.sortBy({p1,p2 => p1.vitalidad()< p2.vitalidad()})
+    return pasajeros.sortBy({p1,p2 => p1.vitalidad()< p2.vitalidad()})
+        
     }
 
     //anyOne me devuelve a cualquier elemento sin ninguna condicion.
@@ -93,7 +97,7 @@ object nave{
 
     // count
 
-    method cantidadeElegidosEnLaNave(){
+    method cantidadElegidosEnLaNave(){
         return pasajeros.count({p=> p.esElElegido()})
     
     }

@@ -1,0 +1,54 @@
+import  pasajeros.*
+import nave.*
+
+
+
+
+describe "Voy a testear pasajeros individualmente " {
+
+  test "Neo Es el elegido" {
+    assert.that(neo.esElElegido())
+  }
+
+  test "Neo, saltar() inicialmente la energia es 100, el resultado debe ser 50"{
+    neo.energia()
+    neo.saltar()
+    assert.equals(50, neo.energia())
+  }
+  test "subirseALaNave(), debe dar true, ya que voy a vaciar la nave, y subir al pasajero neo" {
+    nave.vaciarNave()
+    neo.subirseALaNave()
+    assert.that(nave.estaEnLaNave(neo))
+  }
+
+  test "bajarseDeLaNave(), debe dar false, ya que voy a vaciar la nave, y bajar al pasajero neo" {
+    nave.vaciarNave()
+    neo.subirseALaNave()
+    neo.bajarseDeLaNave()
+    assert.notThat(nave.estaEnLaNave(neo))
+  }
+
+  test "vitalidad(), actualmente la energia es 100, por lo tanto el resultado es 10"{
+    assert.equals(10, neo.vitalidad())
+  }
+  test "Morfeo esElElegido(), es false"{
+    assert.notThat(morfeo.esElElegido())
+  }
+  test "morfeo: saltar() a vitalidad inicial es 8, el resultado debe ser 7" {
+    assert.equals(7, morfeo.saltar())
+  }
+
+  test "Morfeo, vitalidad inicial 8"{
+    assert.equals(8, morfeo.vitalidad())
+  }
+  test "trinity, esElElegido(), es false" {
+    assert.notThat(trinity.esElElegido())
+  }
+  test "trinity, vitalidad 0" {
+    assert.equals(0, trinity.vitalidad())
+  }
+  test " a trinity saltar() no le afecta" {
+    assert.equals(null, trinity.saltar())
+  }
+  }
+

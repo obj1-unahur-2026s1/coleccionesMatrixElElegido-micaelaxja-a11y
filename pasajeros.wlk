@@ -2,7 +2,7 @@ import nave.*
 
 object  neo {
     
-    var energia = 100
+    var property energia = 100 //le puse property para poder testear
 
     method esElElegido(){
         return true
@@ -10,6 +10,7 @@ object  neo {
 
     method saltar(){
         energia = energia / 2
+        return energia
     }
     method vitalidad(){
         return energia * 0.1
@@ -36,6 +37,7 @@ object morfeo{
     method saltar(){
         estaCansado =  not estaCansado
         vitalidad = (vitalidad - 1).max (0)
+        return vitalidad
 
     }
     method vitalidad(){
@@ -63,7 +65,7 @@ object trinity{
     }
 
     method saltar(){
-        //Saltar no la afecta.
+        return null//Saltar no la afecta. le puse un return para el test,porque en realidad va vacio
     }
 
     method subirseALaNave(){
